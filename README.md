@@ -50,3 +50,7 @@ The APK lands in `app/build/outputs/apk/debug/`. To build a signed release, crea
 ./gradlew testDebugUnitTest
 ```
 Covers weather parsing (including a real response), app launch, the Hausa layout on a small phone with large text, the search dropdown, and the voice guide in every language.
+
+## License
+
+[MIT](LICENSE). Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Sorosoke</string>
+    <string name="tagline">Weather that speaks your language</string>
+    <string name="choose_language">Choose your language</string>
+    <string name="language">Language</string>
+    <string name="today">Today</string>
+    <string name="next_hours">Next hours</string>
+    <string name="next_days">Next 7 days</string>
+    <string name="hear_am">Listen</string>
+    <string name="search_hint">Search town or city</string>
+    <string name="search">Search</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="humidity">Humidity</string>
+    <string name="wind">Wind</string>
+    <string name="rain_chance">Chance of rain</string>
+    <string name="last_updated">Last updated</string>
+    <string name="offline_notice">No internet. Showing saved forecast.</string>
+    <string name="error_loading">Could not load the weather.</string>
+    <string name="retry">Try again</string>
+    <string name="loading">Loading weather…</string>
+    <string name="c_clear">Clear sky</string>
+    <string name="c_cloudy">Cloudy</string>
+    <string name="c_fog">Haze or fog</string>
+    <string name="c_drizzle">Light drizzle</string>
+    <string name="c_rain">Rain</string>
+    <string name="c_heavy_rain">Heavy rain</string>
+    <string name="c_thunder">Thunderstorm</string>
+    <string name="c_unknown">Unknown weather</string>
+    <string name="summary">%1$s now: %2$s, %3$d degrees Celsius.</string>
+    <string name="advice_rain">Rain is coming. Carry an umbrella.</string>
+    <string name="advice_hot">It is very hot. Drink plenty of water and stay in the shade.</string>
+    <string name="advice_harmattan">The air is dusty and hazy. Cover your nose and drive carefully.</string>
+    <string name="advice_ok">The weather is good today.</string>
+    <string name="alert_channel">Weather alerts</string>
+    <string name="alert_title">Sorosoke weather alert</string>
+    <string name="alert_rain">Heavy rain is expected in %1$s tomorrow. Prepare.</string>
+    <string name="alert_heat">Very hot weather is expected in %1$s tomorrow: %2$d°C.</string>
+    <string name="data_credit">Weather data by Open-Meteo.com</string>
+    <string name="high_low">H %1$d° · L %2$d°</string>
+    <string name="search_no_results">No town found. Check the spelling.</string>
+    <string name="close">Close</string>
+    <string name="voice_title">Get a %1$s voice</string>
+    <string name="voice_steps">Your phone does not have a %1$s voice yet. To add one:\n\n1. Tap “Download voices” below (or open Settings › Accessibility › Text-to-speech output).\n2. Choose “Speech Services by Google” as the preferred engine.\n3. Tap the gear icon › Install voice data.\n4. Find %1$s in the list and tap Download.\n5. Come back to Sorosoke and tap Listen again.\n\nIf %1$s is not in the list, the voice app on your phone does not support it yet. You can listen in English for now.</string>
+    <string name="voice_download">Download voices</string>
+    <string name="voice_settings">Open voice settings</string>
+    <string name="voice_get_app">Get the Google voice app</string>
+    <string name="voice_english">Listen in English</string>
+    <string name="location_off">Location is off. Switch it on, then tap the location button again.</string>
+    <string name="finding_location">Finding where you are…</string>
+    <string name="location_failed">Could not find your location. Search for your town instead.</string>
+    <string name="voice_no_engine">Your phone has no voice app yet. First install the free Google voice app below, then follow these steps to add a %1$s voice.</string>
+</resources>

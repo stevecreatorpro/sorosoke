@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="naija_green">#0B7A3B</color>
+    <color name="cap_burgundy">#7B1E3A</color>
+    <color name="cap_dark">#5A1229</color>
+    <color name="cap_light">#A8324F</color>
+    <color name="sun_gold">#FFC83D</color>
+    <color name="background">#F7F5EF</color>
+</resources>

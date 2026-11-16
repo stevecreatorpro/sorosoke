@@ -1,0 +1,52 @@
+# Sorosoke
+
+<img src="assets/sorosoke_logo_512.png" alt="Sorosoke logo" width="120" align="right">
+
+Android weather app that reports the weather in **Nigerian Pidgin, Hausa, Yorùbá, Igbo** and English.
+*Weather wey sabi your language.*
+
+## Download
+
+**[⬇️ Download the latest APK](https://github.com/stevecreatorpro/sorosoke/releases/latest/download/Sorosoke.apk)** · [All releases](https://github.com/stevecreatorpro/sorosoke/releases)
+
+To install on an Android phone (Android 7.0 or newer):
+1. Download `Sorosoke.apk` on your phone.
+2. Open it. If asked, allow installing apps from your browser or Files app.
+3. If Google Play Protect warns about an unknown developer, tap **Install anyway** (the app is not on the Play Store yet).
+
+![Screenshots: Hausa 7-day forecast, town search, Yoruba voice guide, no-results message](assets/screenshots.png)
+Design notes and research: [SOROSOKE.md](SOROSOKE.md). Logo: [assets/sorosoke_logo_512.png](assets/sorosoke_logo_512.png).
+
+## Build from source
+1. Install [Android Studio](https://developer.android.com/studio) (includes the Android SDK and JDK 17+).
+2. *File → Open* this folder and let Gradle sync.
+3. Press **Run** to install on a phone or emulator, or build an APK from the command line:
+
+```bash
+./gradlew assembleDebug
+```
+
+The APK lands in `app/build/outputs/apk/debug/`. To build a signed release, create a `keystore.properties` file in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) and run `./gradlew assembleRelease`.
+
+## What's inside
+| Feature | Where |
+|---|---|
+| First-launch language picker, per-app language (AppCompat) | `MainActivity.kt`, `Language.kt`, `res/xml/locales_config.xml` |
+| Forecast sentences in 5 languages | `res/values*/strings.xml` (`values-b+pcm` = Pidgin) |
+| Weather code → sentence and advice (rain, heat, harmattan) | `Phrases.kt` |
+| Open-Meteo forecast + Nigerian town search as you type (no API key) | `data/WeatherApi.kt`, `ui/MainViewModel.kt` |
+| Offline cache of the last forecast | `data/WeatherRepository.kt` |
+| "Hear am" voice readout (phone TTS) + voice install guide | `Speaker.kt`, `VoiceHelpDialog` in `ui/Screens.kt` |
+| Heavy-rain / heat alerts every 6h, in the chosen language | `worker/AlertWorker.kt` |
+| Yoruba-cap adaptive launcher icon | `res/drawable/ic_launcher_*.xml` |
+
+## Known limitations
+- Hausa, Yoruba and Igbo translations need review by native speakers before release.
+- Most phones have no Hausa/Yoruba/Igbo text-to-speech voice; the app shows a step-by-step guide to install one and offers English instead. Next step: recorded native-speaker clips or Meta MMS-TTS.
+- No NiMet/NIHSA official warnings yet (they publish no public API).
+
+## Tests
+```bash
+./gradlew testDebugUnitTest
+```
+Covers weather parsing (including a real response), app launch, the Hausa layout on a small phone with large text, the search dropdown, and the voice guide in every language.

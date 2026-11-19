@@ -82,6 +82,7 @@ fun WeatherScreen(
     onMyLocation: () -> Unit,
     onSpeak: (String) -> Unit,
     onChangeLanguage: () -> Unit,
+    preparingVoice: Boolean = false,
 ) {
     Scaffold(
         topBar = {
@@ -138,7 +139,7 @@ fun WeatherScreen(
                 }
             }
             state.forecast?.let { f ->
-                item { CurrentCard(f, onSpeak) }
+                item { CurrentCard(f, onSpeak, preparingVoice) }
                 item { Text(stringResource(R.string.next_hours), style = MaterialTheme.typography.titleMedium) }
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -159,7 +160,7 @@ fun WeatherScreen(
                 item {
                     val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(f.fetchedAtMillis))
                     Text(
-                        "${stringResource(R.string.last_updated)}: $time\n${stringResource(R.string.data_credit)}",
+                        "${stringResource(R.string.last_updated)}: $time\n${stringResource(R.string.data_credit)}\n${stringResource(R.string.voice_credit)}",
                         style = MaterialTheme.typography.labelSmall,
                     )
                 }
@@ -206,7 +207,7 @@ private fun Banner(text: String) {
 }
 
 @Composable
-private fun CurrentCard(f: Forecast, onSpeak: (String) -> Unit) {
+private fun CurrentCard(f: Forecast, onSpeak: (String) -> Unit, preparingVoice: Boolean) {
     val ctx = LocalContext.current
     val summary = Phrases.spokenSummary(ctx, f)
     Card(colors = CardDefaults.cardColors(containerColor = NaijaGreen, contentColor = Color.White)) {
@@ -231,7 +232,11 @@ private fun CurrentCard(f: Forecast, onSpeak: (String) -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = SunGold, contentColor = Color.Black),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Icon(Icons.Default.VolumeUp, null)
+                if (preparingVoice) {
+                    CircularProgressIndicator(Modifier.size(20.dp), color = Color.Black, strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Default.VolumeUp, null)
+                }
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.hear_am), fontSize = 18.sp)
             }

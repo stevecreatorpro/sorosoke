@@ -34,12 +34,15 @@ import ng.sorosoke.ui.LanguagePicker
 import ng.sorosoke.ui.MainViewModel
 import ng.sorosoke.ui.SorosokeTheme
 import ng.sorosoke.ui.VoiceHelpDialog
+import ng.sorosoke.voice.NativeVoice
 import ng.sorosoke.ui.WeatherScreen
 
 class MainActivity : AppCompatActivity() {
 
     private val vm: MainViewModel by viewModels()
     private lateinit var speaker: Speaker
+    private lateinit var nativeVoice: NativeVoice
+    private var preparingVoice by mutableStateOf(false)
     private var showPicker by mutableStateOf(false)
     /** Non-null while the voice guide is open; the Boolean is true when the phone has no voice engine at all. */
     private var voiceHelp by mutableStateOf<Pair<Boolean, Boolean>?>(null)
@@ -53,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         speaker = Speaker(this)
+        nativeVoice = NativeVoice(this)
         showPicker = !vm.repo.languageChosen
 
         // Ask for notification permission only once the user is past the first-run language screen.
@@ -77,8 +81,14 @@ class MainActivity : AppCompatActivity() {
                             onSearch = vm::search,
                             onChoose = vm::choose,
                             onMyLocation = ::requestLocation,
+                            preparingVoice = preparingVoice,
                             onSpeak = { text ->
-                                when (speaker.speak(text, Language.current())) {
+                                val lang = Language.current()
+                                if (NativeVoice.supports(lang.tag)) {
+                                    speakBuiltIn(lang, text)
+                                    return@WeatherScreen
+                                }
+                                when (speaker.speak(text, lang)) {
                                     Speaker.Result.SPOKEN -> Unit
                                     Speaker.Result.NOT_READY -> Toast.makeText(this, R.string.loading, Toast.LENGTH_SHORT).show()
                                     Speaker.Result.NO_ENGINE -> voiceHelp = true to true
@@ -162,6 +172,31 @@ class MainActivity : AppCompatActivity() {
             ?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
     }.getOrNull() ?: getString(R.string.use_my_location)
 
+    /** Yoruba, Hausa and Igbo: use the voices bundled in the app (no download needed). */
+    private var speakJob: kotlinx.coroutines.Job? = null
+
+    private fun speakBuiltIn(lang: Language, text: String) {
+        // Tapping again while it talks stops it.
+        if (speakJob?.isActive == true) {
+            speakJob?.cancel(); nativeVoice.stop(); preparingVoice = false
+            return
+        }
+        preparingVoice = true
+        speakJob = lifecycleScope.launch {
+            try {
+                nativeVoice.speak(lang.tag, text) { preparingVoice = false }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                android.util.Log.e("Sorosoke", "Built-in voice failed", e)
+                // Fall back to the phone's voice (and its install guide) if the built-in one fails.
+                if (speaker.speak(text, lang) != Speaker.Result.SPOKEN) voiceHelp = true to false
+            } finally {
+                preparingVoice = false
+            }
+        }
+    }
+
     /** Opens the voice engine's own "download voices" screen; falls back to the TTS settings page. */
     private fun openVoiceDownload() {
         val ok = tryStart(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
@@ -194,7 +229,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        speakJob?.cancel()
         speaker.shutdown()
+        nativeVoice.close()
         super.onDestroy()
     }
 }

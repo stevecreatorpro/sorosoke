@@ -50,4 +50,5 @@
     <string name="finding_location">Finding where you are…</string>
     <string name="location_failed">Could not find your location. Search for your town instead.</string>
     <string name="voice_no_engine">Your phone has no voice app yet. First install the free Google voice app below, then follow these steps to add a %1$s voice.</string>
+    <string name="voice_credit" translatable="false">Yoruba, Hausa and Igbo voices: VITS Open Bible by multilingual-tts (CC BY-SA 4.0)</string>
 </resources>

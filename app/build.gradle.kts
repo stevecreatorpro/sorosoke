@@ -14,8 +14,8 @@ android {
         applicationId = "ng.sorosoke"
         minSdk = 24
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.1.0"
     }
 
     val keystoreProps = Properties().apply {
@@ -33,8 +33,26 @@ android {
         }
     }
 
+    // One APK per processor type, so each phone downloads only the voice engine it needs.
+    // arm64-v8a = almost all phones from the last ~8 years; armeabi-v7a = older/budget phones;
+    // x86_64 = emulators. A universal APK with all three is built too.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
+        }
+    }
+
+    packaging {
+        // Compress the voice engine's native library inside the APK (smaller download).
+        jniLibs.useLegacyPackaging = true
+    }
+
     androidResources {
         generateLocaleConfig = false
+        noCompress += "onnx" // voice models are already compact; storing them uncompressed loads faster
     }
 
     buildTypes {
@@ -71,6 +89,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // On-device neural voices for Yoruba, Hausa and Igbo
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

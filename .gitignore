@@ -11,3 +11,4 @@ local.properties
 keystore.properties
 # APKs are published on the Releases page instead
 *.apk
+release/

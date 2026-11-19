@@ -7,7 +7,9 @@ Android weather app that reports the weather in **Nigerian Pidgin, Hausa, Yorùb
 
 ## Download
 
-**[⬇️ Download the latest APK](https://github.com/stevecreatorpro/sorosoke/releases/latest/download/Sorosoke.apk)** · [All releases](https://github.com/stevecreatorpro/sorosoke/releases)
+**[⬇️ Download the latest APK](https://github.com/stevecreatorpro/sorosoke/releases/latest/download/Sorosoke.apk)** (most phones) · [Older 32-bit phones](https://github.com/stevecreatorpro/sorosoke/releases/latest/download/Sorosoke-armv7.apk) · [All releases](https://github.com/stevecreatorpro/sorosoke/releases)
+
+🔊 **Built-in Yoruba, Hausa and Igbo voices**: "Hear am" reads the forecast aloud in those languages offline, with nothing extra to download. See [VOICES.md](VOICES.md).
 
 To install on an Android phone (Android 7.0 or newer):
 1. Download `Sorosoke.apk` on your phone.
@@ -36,13 +38,14 @@ The APK lands in `app/build/outputs/apk/debug/`. To build a signed release, crea
 | Weather code → sentence and advice (rain, heat, harmattan) | `Phrases.kt` |
 | Open-Meteo forecast + Nigerian town search as you type (no API key) | `data/WeatherApi.kt`, `ui/MainViewModel.kt` |
 | Offline cache of the last forecast | `data/WeatherRepository.kt` |
-| "Hear am" voice readout (phone TTS) + voice install guide | `Speaker.kt`, `VoiceHelpDialog` in `ui/Screens.kt` |
+| Built-in offline Yoruba/Hausa/Igbo voices (ONNX Runtime) | `voice/NativeVoice.kt`, `voice/VoiceTokenizer.kt`, `voice/NumberWords.kt`, `assets/voices/` |
+| English/Pidgin readout (phone TTS) + voice install guide | `Speaker.kt`, `VoiceHelpDialog` in `ui/Screens.kt` |
 | Heavy-rain / heat alerts every 6h, in the chosen language | `worker/AlertWorker.kt` |
 | Yoruba-cap adaptive launcher icon | `res/drawable/ic_launcher_*.xml` |
 
 ## Known limitations
 - Hausa, Yoruba and Igbo translations need review by native speakers before release.
-- Most phones have no Hausa/Yoruba/Igbo text-to-speech voice; the app shows a step-by-step guide to install one and offers English instead. Next step: recorded native-speaker clips or Meta MMS-TTS.
+- The built-in voices are trained on Bible readings, so they sound formal. The number words (`voice/NumberWords.kt`) should be checked by native speakers.
 - No NiMet/NIHSA official warnings yet (they publish no public API).
 
 ## Tests
@@ -53,4 +56,6 @@ Covers weather parsing (including a real response), app launch, the Hausa layout
 
 ## License
 
-[MIT](LICENSE). Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).
+App code: [MIT](LICENSE). Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).
+Yoruba, Hausa and Igbo voices (`app/src/main/assets/voices/`): **CC BY-SA 4.0**, converted from
+[multilingual-tts VITS Open Bible](https://huggingface.co/multilingual-tts) models. See [VOICES.md](VOICES.md).

@@ -14,8 +14,8 @@ android {
         applicationId = "ng.sorosoke"
         minSdk = 24
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.2.0"
+        versionCode = 7
+        versionName = "1.3.0"
     }
 
     val keystoreProps = Properties().apply {
@@ -89,6 +89,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Home-screen widget
+    implementation("androidx.glance:glance-appwidget:1.1.1")
+    testImplementation("androidx.glance:glance-appwidget-testing:1.1.1")
     // On-device neural voices for Yoruba, Hausa and Igbo
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 

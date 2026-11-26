@@ -33,6 +33,7 @@ fun SettingsSheet(
     onOpenNotificationSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
     onAllowExact: () -> Unit = {},
+    onAddWidget: (() -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
@@ -58,6 +59,10 @@ fun SettingsSheet(
             }
             Button(onClick = onTest, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.test_notification)) }
             s.testResult?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium) }
+
+            if (onAddWidget != null) {
+                OutlinedButton(onClick = onAddWidget, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.add_widget)) }
+            }
 
             HorizontalDivider()
             Text(stringResource(R.string.notif_help_title), style = MaterialTheme.typography.titleMedium)

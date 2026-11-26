@@ -74,4 +74,6 @@
     <string name="exact_ok">⏰ Oge akụkọ: kpọmkwem</string>
     <string name="exact_off">⚠️ Akụkọ nwere ike ịbịa obere oge (ekwerebeghị oge kpọmkwem)</string>
     <string name="allow_exact">Kwe ka oge kpọmkwem (Alarms &amp; reminders)</string>
+    <string name="widget_description">Ihu igwe taa n\'asụsụ gị, ya na bọtịnụ ga-agụpụta ya.</string>
+    <string name="add_widget">➕ Tinye widget Sorosoke na ihuenyo ụlọ</string>
 </resources>

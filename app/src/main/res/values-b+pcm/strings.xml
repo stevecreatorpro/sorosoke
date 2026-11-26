@@ -74,4 +74,6 @@
     <string name="exact_ok">⏰ Report time: e go reach on time</string>
     <string name="exact_off">⚠️ Report fit come small late (exact time never allowed)</string>
     <string name="allow_exact">Allow exact time (Alarms &amp; reminders)</string>
+    <string name="widget_description">Today weather for your language, with button wey go read am out.</string>
+    <string name="add_widget">➕ Put Sorosoke widget for home screen</string>
 </resources>

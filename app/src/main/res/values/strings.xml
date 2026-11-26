@@ -76,4 +76,6 @@
     <string name="exact_ok">⏰ Report time: exact</string>
     <string name="exact_off">⚠️ Report may come a little late (exact time not allowed)</string>
     <string name="allow_exact">Allow exact time (Alarms &amp; reminders)</string>
+    <string name="widget_description">Today\'s weather in your language, with a button that reads it aloud.</string>
+    <string name="add_widget">➕ Add Sorosoke widget to home screen</string>
 </resources>

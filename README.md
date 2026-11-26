@@ -11,6 +11,8 @@ Android weather app that reports the weather in **Nigerian Pidgin, Hausa, Yorùb
 
 🔊 **Built-in Yoruba, Hausa, Igbo and Nigerian Pidgin voices**: "Hear am" reads the forecast aloud offline, with nothing extra to download. See [VOICES.md](VOICES.md).
 
+📱 **Home-screen widget** with a 🔊 button that reads the weather aloud (Settings › ➕ Add widget, or long-press your home screen › Widgets › Sorosoke).
+
 🔔 **Daily weather report** every morning (time is adjustable in ⚙️ Settings). If reports don't arrive, Settings shows what is blocking them and how to fix it on Samsung, Tecno, Infinix, itel, Xiaomi, Oppo and others.
 
 To install on an Android phone (Android 7.0 or newer):
@@ -44,7 +46,9 @@ The APK lands in `app/build/outputs/apk/debug/`. To build a signed release, crea
 | English/Pidgin readout (phone TTS) + voice install guide | `Speaker.kt`, `VoiceHelpDialog` in `ui/Screens.kt` |
 | Morning report (inexact alarm, re-armed after reboot/update) | `notify/DailyReport.kt`, `notify/Notifier.kt` |
 | Heavy-rain / heat alerts + missed-report backup every 3h | `worker/AlertWorker.kt` |
-| Settings: report time, test notification, fix-it checklist | `ui/SettingsSheet.kt` |
+| Settings: report time, test notification, fix-it checklist, add widget | `ui/SettingsSheet.kt` |
+| Resizable home-screen widget (Jetpack Glance) | `widget/WeatherWidget.kt` |
+| Widget 🔊 button: short media-playback service that speaks the report | `widget/SpeakService.kt` |
 | Yoruba-cap adaptive launcher icon | `res/drawable/ic_launcher_*.xml` |
 
 ## Known limitations

@@ -62,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         speaker = Speaker(this)
         nativeVoice = NativeVoice(this)
+        lifecycleScope.launch { ng.sorosoke.widget.WeatherWidget.refreshAll(applicationContext) } // e.g. after a language change
         showPicker = !vm.repo.languageChosen
 
         // Ask for notification permission only once the user is past the first-run language screen.
@@ -123,6 +124,15 @@ class MainActivity : AppCompatActivity() {
                                 },
                                 onOpenNotificationSettings = { openNotificationSettings() },
                                 onOpenBatterySettings = { openBatterySettings() },
+                                onAddWidget = if (Build.VERSION.SDK_INT >= 26 &&
+                                    getSystemService(android.appwidget.AppWidgetManager::class.java).isRequestPinAppWidgetSupported
+                                ) {
+                                    {
+                                        getSystemService(android.appwidget.AppWidgetManager::class.java).requestPinAppWidget(
+                                            android.content.ComponentName(this, ng.sorosoke.widget.WeatherWidgetReceiver::class.java), null, null,
+                                        )
+                                    }
+                                } else null,
                                 onAllowExact = {
                                     if (Build.VERSION.SDK_INT >= 31) {
                                         tryStart(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))

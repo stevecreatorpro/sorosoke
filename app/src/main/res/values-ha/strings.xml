@@ -74,4 +74,6 @@
     <string name="exact_ok">⏰ Lokacin rahoto: daidai</string>
     <string name="exact_off">⚠️ Rahoto na iya ɗan jinkiri (ba a ba da izinin lokaci daidai ba)</string>
     <string name="allow_exact">Ba da izinin lokaci daidai (Alarms &amp; reminders)</string>
+    <string name="widget_description">Yanayin yau da harshenka, tare da maɓallin da zai karanta shi da ƙarfi.</string>
+    <string name="add_widget">➕ Saka widget na Sorosoke a allon gida</string>
 </resources>

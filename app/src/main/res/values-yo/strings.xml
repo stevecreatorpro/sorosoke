@@ -74,4 +74,6 @@
     <string name="exact_ok">⏰ Àkókò ìròyìn: péye</string>
     <string name="exact_off">⚠️ Ìròyìn lè pẹ́ díẹ̀ (a kò gba àkókò péye láàyè)</string>
     <string name="allow_exact">Gba àkókò péye láàyè (Alarms &amp; reminders)</string>
+    <string name="widget_description">Ojú ọjọ́ òní ní èdè rẹ, pẹ̀lú bọ́tìnnì tí yóò kà á sókè.</string>
+    <string name="add_widget">➕ Fi widget Sorosoke sí ojú ìbẹ̀rẹ̀</string>
 </resources>

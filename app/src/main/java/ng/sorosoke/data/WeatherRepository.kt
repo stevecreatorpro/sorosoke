@@ -7,7 +7,8 @@ import android.content.Context
  * The cache is the raw API JSON (a few KB) kept in SharedPreferences.
  */
 class WeatherRepository(context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences("sorosoke", Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val prefs = appContext.getSharedPreferences("sorosoke", Context.MODE_PRIVATE)
 
     var place: Place
         get() = Place(
@@ -33,7 +34,8 @@ class WeatherRepository(context: Context) {
         val now = System.currentTimeMillis()
         val forecast = WeatherApi.parse(raw, p, now)
         prefs.edit().putString("cache_json", raw).putLong("cache_time", now)
-            .putString("cache_place", "${p.lat},${p.lon}").apply()
+            .putString("cache_place", "${p.lat},${p.lon}").commit()
+        ng.sorosoke.widget.WeatherWidget.refreshAll(appContext)
         return forecast
     }
 

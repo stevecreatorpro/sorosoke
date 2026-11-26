@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded green widget background (works on all Android versions, unlike Glance cornerRadius) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#0B7A3B" />
+    <corners android:radius="20dp" />
+</shape>

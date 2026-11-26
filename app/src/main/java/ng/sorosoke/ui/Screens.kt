@@ -83,6 +83,7 @@ fun WeatherScreen(
     onSpeak: (String) -> Unit,
     onChangeLanguage: () -> Unit,
     preparingVoice: Boolean = false,
+    onOpenSettings: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -97,6 +98,9 @@ fun WeatherScreen(
                     }
                     IconButton(onClick = onRefresh) {
                         Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.retry), tint = Color.White)
+                    }
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings), tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(

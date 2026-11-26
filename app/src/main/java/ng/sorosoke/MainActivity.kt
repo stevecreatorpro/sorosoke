@@ -34,6 +34,10 @@ import ng.sorosoke.ui.LanguagePicker
 import ng.sorosoke.ui.MainViewModel
 import ng.sorosoke.ui.SorosokeTheme
 import ng.sorosoke.ui.VoiceHelpDialog
+import ng.sorosoke.ui.SettingsSheet
+import ng.sorosoke.ui.SettingsState
+import ng.sorosoke.notify.DailyReport
+import ng.sorosoke.notify.Notifier
 import ng.sorosoke.voice.NativeVoice
 import ng.sorosoke.ui.WeatherScreen
 
@@ -43,6 +47,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var speaker: Speaker
     private lateinit var nativeVoice: NativeVoice
     private var preparingVoice by mutableStateOf(false)
+    private var settings by mutableStateOf<SettingsState?>(null)
     private var showPicker by mutableStateOf(false)
     /** Non-null while the voice guide is open; the Boolean is true when the phone has no voice engine at all. */
     private var voiceHelp by mutableStateOf<Pair<Boolean, Boolean>?>(null)
@@ -96,7 +101,36 @@ class MainActivity : AppCompatActivity() {
                                 }
                             },
                             onChangeLanguage = { showPicker = true },
+                            onOpenSettings = { settings = readSettings() },
                         )
+                        settings?.let { st ->
+                            SettingsSheet(
+                                s = st,
+                                onToggleDaily = { DailyReport.setEnabled(this, it); settings = readSettings() },
+                                onChangeTime = {
+                                    android.app.TimePickerDialog(this, { _, h, m ->
+                                        DailyReport.setTime(this, h, m); settings = readSettings()
+                                    }, DailyReport.hour(this), DailyReport.minute(this), android.text.format.DateFormat.is24HourFormat(this)).show()
+                                },
+                                onTest = {
+                                    if (Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) {
+                                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                    }
+                                    lifecycleScope.launch {
+                                        val ok = withContext(Dispatchers.IO) { DailyReport.send(applicationContext) }
+                                        settings = readSettings().copy(testResult = if (ok) R.string.test_sent else R.string.test_failed)
+                                    }
+                                },
+                                onOpenNotificationSettings = { openNotificationSettings() },
+                                onOpenBatterySettings = { openBatterySettings() },
+                                onAllowExact = {
+                                    if (Build.VERSION.SDK_INT >= 31) {
+                                        tryStart(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
+                                    }
+                                },
+                                onDismiss = { settings = null },
+                            )
+                        }
                         voiceHelp?.let { (_, noEngine) ->
                             VoiceHelpDialog(
                                 language = Language.current(),
@@ -171,6 +205,51 @@ class MainActivity : AppCompatActivity() {
         Geocoder(this).getFromLocation(loc.latitude, loc.longitude, 1)?.firstOrNull()
             ?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
     }.getOrNull() ?: getString(R.string.use_my_location)
+
+    override fun onResume() {
+        super.onResume()
+        // Coming back from system settings: refresh the checklist.
+        DailyReport.schedule(this) // pick up a newly granted exact-alarm permission
+        settings?.let { settings = readSettings().copy(testResult = it.testResult) }
+    }
+
+    private fun readSettings(): SettingsState {
+        val pm = getSystemService(android.os.PowerManager::class.java)
+        val tip = when (Build.MANUFACTURER.lowercase()) {
+            "samsung" -> R.string.tip_samsung
+            "tecno", "infinix", "itel", "transsion" -> R.string.tip_transsion
+            "xiaomi", "redmi", "poco" -> R.string.tip_xiaomi
+            "oppo", "realme", "oneplus" -> R.string.tip_oppo
+            else -> R.string.tip_generic
+        }
+        val cal = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, DailyReport.hour(this@MainActivity)); set(java.util.Calendar.MINUTE, DailyReport.minute(this@MainActivity))
+        }
+        return SettingsState(
+            dailyEnabled = DailyReport.enabled(this),
+            timeText = android.text.format.DateFormat.getTimeFormat(this).format(cal.time),
+            notificationsOk = Notifier.canPost(this) && !Notifier.dailyChannelBlocked(this),
+            batteryOk = pm.isIgnoringBatteryOptimizations(packageName),
+            brandTip = tip,
+            exactOk = DailyReport.canExact(this),
+        )
+    }
+
+    private fun openNotificationSettings() {
+        val i = if (Build.VERSION.SDK_INT >= 26) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        }
+        if (!tryStart(i)) tryStart(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+    }
+
+    /** App info page (has the Battery option on Samsung/Tecno), else the battery optimisation list. */
+    private fun openBatterySettings() {
+        if (!tryStart(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))) {
+            tryStart(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        }
+    }
 
     /** Yoruba, Hausa and Igbo: use the voices bundled in the app (no download needed). */
     private var speakJob: kotlinx.coroutines.Job? = null

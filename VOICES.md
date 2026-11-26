@@ -3,9 +3,26 @@
 **Problem:** most Android phones have no Yoruba, Hausa or Igbo text-to-speech voice, and Google's
 "Speech Services" does not offer them for download. So "Hear am" could not speak those languages.
 
-**What Sorosoke does now (v1.1.0):** it ships its own offline voices for all three languages
-inside the app. Nothing to download, no internet needed, works on any phone with Android 7.0+.
-English and Pidgin still use the phone's built-in English voice.
+**What Sorosoke does now (v1.2.0):** it ships its own offline voices for Yoruba, Hausa, Igbo
+**and Nigerian Pidgin** inside the app. Nothing to download, no internet needed, works on any
+phone with Android 7.0+. Only English still uses the phone's built-in voice.
+
+## Nigerian Pidgin voice (added in v1.2.0)
+Reading Pidgin with an English voice sounds wrong (English pronunciation and rhythm). Options found:
+
+| Model | Verdict |
+|---|---|
+| **Meta MMS-TTS `facebook/mms-tts-pcm`** | ✅ **Used.** Trained on real Nigerian Pidgin speech, same small VITS design as the other voices (38 MB after int8). Licence **CC BY-NC 4.0 (non-commercial)**. |
+| `waxal-benchmarking/mms-tts-pcm-*` (fine-tuned on Google WAXAL Nigerian speakers) | Marked "work in progress, do not use"; no licence. |
+| `olawale-ahmed/pidgin_speecht5_*` (MIT) | SpeechT5 needs 3 networks and generates step by step: too heavy/slow for phones. Worth revisiting for a server-side "HD voice". |
+| `facebook/mms-tts-pcm` fine-tunes by others | No licence stated. |
+
+**Check:** Meta's MMS speech recogniser in Nigerian Pidgin mode transcribed the generated sentence
+"heavy rain go fall for lagos tomorrow o carry umbrella" as "heavy rain go fall for agost tumoro tile on brena".
+
+⚠️ **Licence note:** because the Pidgin voice is non-commercial, Sorosoke must stay free (no ads, no paid
+version) while it ships this voice. To monetise, replace it with a commercially licensed Pidgin voice
+(e.g. record one, or license from a Nigerian voice company).
 
 ## Top 3 ways (ranked)
 
@@ -56,7 +73,9 @@ cannot read digits. The number words should be reviewed by native speakers.
 
 ## Licences
 - App code: MIT (see `LICENSE`).
-- Voice models in `app/src/main/assets/voices/`: **CC BY-SA 4.0**, from
+- Pidgin voice `app/src/main/assets/voices/pcm.onnx`: **CC BY-NC 4.0** (non-commercial), converted from
+  [facebook/mms-tts-pcm](https://huggingface.co/facebook/mms-tts-pcm).
+- Yoruba/Hausa/Igbo voice models in `app/src/main/assets/voices/`: **CC BY-SA 4.0**, from
   [multilingual-tts/VITS-OpenBible-Yoruba](https://huggingface.co/multilingual-tts/VITS-OpenBible-Yoruba),
   [-Hausa](https://huggingface.co/multilingual-tts/VITS-OpenBible-Hausa) and
   [-Igbo](https://huggingface.co/multilingual-tts/VITS-OpenBible-Igbo), trained on the
@@ -65,6 +84,7 @@ cannot read digits. The number words should be reviewed by native speakers.
 
 ## Sources
 - [multilingual-tts/VITS-OpenBible-Igbo](https://huggingface.co/multilingual-tts/VITS-OpenBible-Igbo)
+- [facebook/mms-tts-pcm (Nigerian Pidgin, CC BY-NC 4.0)](https://huggingface.co/facebook/mms-tts-pcm)
 - [facebook/mms-tts-yor (licence: CC BY-NC 4.0)](https://huggingface.co/facebook/mms-tts-yor)
 - [facebook/mms-tts README](https://huggingface.co/facebook/mms-tts/blob/main/README.md)
 - [rnjema-unima/mms-tts-ibo-baseline](https://huggingface.co/rnjema-unima/mms-tts-ibo-baseline)

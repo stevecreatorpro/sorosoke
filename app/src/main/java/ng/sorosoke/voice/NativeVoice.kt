@@ -15,10 +15,11 @@ import java.nio.FloatBuffer
 import java.nio.LongBuffer
 
 /**
- * Offline Yoruba, Hausa and Igbo voices that ship inside the app (the .onnx files in assets/voices),
+ * Offline Yoruba, Hausa, Igbo and Nigerian Pidgin voices that ship inside the app (the .onnx files in assets/voices),
  * so they work on every phone without downloading anything.
  *
- * Voices: "VITS Open Bible" models by multilingual-tts (CC BY-SA 4.0), converted to ONNX
+ * Voices: Yoruba/Hausa/Igbo are "VITS Open Bible" models by multilingual-tts (CC BY-SA 4.0);
+ * Pidgin is Meta MMS-TTS "mms-tts-pcm" (CC BY-NC 4.0, non-commercial). All converted to ONNX
  * and quantized to int8 for Sorosoke.
  */
 class NativeVoice(context: Context) {
@@ -37,7 +38,7 @@ class NativeVoice(context: Context) {
     )
 
     companion object {
-        val LANGUAGES = setOf("yo", "ha", "ig")
+        val LANGUAGES = setOf("yo", "ha", "ig", "pcm")
         fun supports(lang: String) = lang in LANGUAGES
     }
 

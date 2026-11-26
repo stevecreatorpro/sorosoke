@@ -1,0 +1,1 @@
+{"language": "pcm", "sample_rate": 16000, "vocab": ["|", "e", "o", "a", "i", "n", "d", "s", "t", "r", "y", "l", "m", "w", "k", "u", "g", "p", "f", "b", "h", "v", "c", "j", "-", "z", "x", "0", "'", "1", "2", "5", "4", "7", "3", " ", "<unk>"], "blank_id": 0, "add_blank": true, "noise_scale": 0.667, "length_scale": 1.0, "noise_scale_dp": 0.8}

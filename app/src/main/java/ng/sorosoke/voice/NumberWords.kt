@@ -1,8 +1,8 @@
 package ng.sorosoke.voice
 
 /**
- * Spells numbers as words, because the built-in Yoruba/Hausa/Igbo voices cannot read digits.
- * Covers the temperature range the app speaks (Yoruba 0–50 from a table; Hausa and Igbo 0–999).
+ * Spells numbers as words, because the built-in voices cannot read digits.
+ * Covers the temperature range the app speaks (Yoruba 0–50 from a table; Hausa, Igbo, Pidgin 0–999).
  * These word lists should be reviewed by native speakers before a store release.
  */
 object NumberWords {
@@ -19,6 +19,12 @@ object NumberWords {
     private val HAUSA_ONES = listOf("sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara")
     private val HAUSA_TENS = listOf("", "goma", "ashirin", "talatin", "arba'in", "hamsin", "sittin", "saba'in", "tamanin", "casa'in")
 
+    private val EN_ONES = listOf(
+        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+    )
+    private val EN_TENS = listOf("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+
     private val IGBO_ONES = listOf("efu", "otu", "abụọ", "atọ", "anọ", "ise", "isii", "asaa", "asatọ", "itoolu")
 
     fun spell(lang: String, n: Int): String {
@@ -28,6 +34,7 @@ object NumberWords {
             "yo" -> if (v < YORUBA.size) YORUBA[v] else v.toString().map { YORUBA[it - '0'] }.joinToString(" ")
             "ha" -> hausa(v)
             "ig" -> igbo(v)
+            "pcm" -> english(v) // Naija uses English numbers
             else -> v.toString()
         }
         if (!negative) return words
@@ -44,6 +51,13 @@ object NumberWords {
             h + if (n % 100 == 0) "" else " da ${hausa(n % 100)}"
         }
         else -> n.toString().map { HAUSA_ONES[it - '0'] }.joinToString(" ")
+    }
+
+    private fun english(n: Int): String = when {
+        n < 20 -> EN_ONES[n]
+        n < 100 -> EN_TENS[n / 10] + if (n % 10 == 0) "" else " ${EN_ONES[n % 10]}"
+        n < 1000 -> "${EN_ONES[n / 100]} hundred" + if (n % 100 == 0) "" else " ${english(n % 100)}"
+        else -> n.toString().map { EN_ONES[it - '0'] }.joinToString(" ")
     }
 
     private fun igbo(n: Int): String = when {
